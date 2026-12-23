@@ -135,14 +135,15 @@ export default function Lightbox({
               transition={{ duration: reduce ? 0 : 0.28, ease: 'easeOut' }}
               className="absolute inset-0 p-3 pt-16 sm:p-6 sm:pt-16"
             >
-              <div className="relative h-full w-full">
+              <div data-artwork-protected className="relative h-full w-full">
                 <Image
                   src={art.image_url}
                   alt={art.title}
                   fill
+                  draggable={false}
                   sizes="(min-width: 1024px) 70vw, 100vw"
                   quality={85}
-                  className="object-contain"
+                  className="pointer-events-none object-contain"
                 />
               </div>
             </motion.div>
