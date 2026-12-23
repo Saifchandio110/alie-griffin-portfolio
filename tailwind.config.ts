@@ -5,13 +5,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        blush: '#ffd6e8',
-        bubblegum: '#ff3d9a',
-        lavender: '#cdb4ff',
-        orchid: '#8b5cf6',
-        moon: '#fff7fb',
-        midnight: '#1a0b2e',
-        void: '#0b0614',
+        blush: '#f5f5f5',
+        bubblegum: '#941c28',
+        lavender: '#a3a3a3',
+        orchid: '#5b1018',
+        moon: '#ffffff',
+        midnight: '#151515',
+        void: '#080808',
       },
       fontFamily: {
         display: ['var(--font-display)', 'Georgia', 'serif'],
@@ -19,12 +19,11 @@ const config: Config = {
         sans: ['var(--font-body)', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        glow: '0 0 40px -8px rgba(255, 61, 154, 0.55)',
-        soft: '0 10px 40px -12px rgba(139, 92, 246, 0.45)',
+        glow: '0 0 34px -10px rgba(170, 30, 45, 0.5)',
+        soft: '0 10px 40px -18px rgba(0, 0, 0, 0.8)',
       },
     },
   },
   plugins: [],
 };
-
 export default config;
