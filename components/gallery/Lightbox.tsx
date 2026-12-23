@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { categoryLabel, formatDate, type PublicArtwork } from '@/lib/artwork';
+import { categoryLabel, type PublicArtwork } from '@/lib/artwork';
 
 const arrowBtn =
   'flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-void/70 text-2xl text-moon backdrop-blur transition hover:bg-white/15';
@@ -179,7 +179,7 @@ export default function Lightbox({
             {art.title}
           </h2>
           <p className="mt-2 text-sm text-lavender">
-            {categoryLabel(art.category)} · Uploaded {formatDate(art.created_at)}
+            {categoryLabel(art.category)}
           </p>
           {art.description && (
             <p className="mt-4 whitespace-pre-line leading-relaxed text-moon">{art.description}</p>
