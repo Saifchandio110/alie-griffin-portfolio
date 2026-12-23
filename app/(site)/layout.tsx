@@ -1,6 +1,5 @@
 import SiteHeader from '@/components/layout/SiteHeader';
 import SiteFooter from '@/components/layout/SiteFooter';
-import SiteBackdrop from '@/components/3d/SiteBackdrop';
 import ArtworkProtection from '@/components/gallery/ArtworkProtection';
 import { getPortfolioName } from '@/lib/settings';
 
@@ -16,7 +15,6 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <main id="main">{children}</main>
         <SiteFooter name={name} />
       </div>
-      <SiteBackdrop />
       <ArtworkProtection />
     </>
   );
