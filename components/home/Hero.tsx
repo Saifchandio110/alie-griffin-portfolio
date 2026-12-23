@@ -1,56 +1,85 @@
-'use client';
-
+import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
+import { categoryLabel, type PublicArtwork } from '@/lib/artwork';
 
-export default function Hero({ name }: { name: string }) {
-  const reduce = useReducedMotion();
+export default function Hero({ name, artworks }: { name: string; artworks: PublicArtwork[] }) {
+  const [featured, ...rest] = artworks;
+
   return (
-    <section className="relative mx-auto flex min-h-[calc(100dvh-4rem)] max-w-6xl items-center px-5 py-20">
-      <div className="grid w-full items-center gap-14 lg:grid-cols-[1.1fr_.9fr]">
-        <div className="max-w-2xl">
-          <motion.p initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mb-6 text-xs font-semibold uppercase tracking-[.32em] text-red-400">
-            Independent artist · Digital portfolio
-          </motion.p>
-          <motion.h1
-            initial={reduce ? false : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: .65 }}
-            className="font-display text-6xl font-semibold leading-[.98] tracking-tight text-white sm:text-7xl lg:text-8xl"
-          >
+    <div className="mx-auto max-w-6xl px-5 pb-20 pt-10 sm:pt-16">
+      <section className="grid items-end gap-8 border-b border-white/10 pb-10 md:grid-cols-[1fr_auto]">
+        <div>
+          <p className="mb-5 text-xs font-medium uppercase tracking-[.2em] text-neutral-500">Portfolio</p>
+          <h1 className="font-display text-5xl font-semibold leading-[1.02] tracking-tight text-white sm:text-7xl">
             {name}<span className="text-red-600">.</span>
-          </motion.h1>
-          <motion.p
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: .12, duration: .65 }}
-            className="mt-8 max-w-lg text-base leading-8 text-neutral-400 sm:text-lg"
-          >
-            A collection of original artwork, experiments, and visual ideas. Explore the work and get a closer look at the details behind each piece.
-          </motion.p>
-          <motion.div initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .22, duration: .6 }} className="mt-10 flex flex-wrap gap-3">
-            <Link href="/gallery" className="btn-primary">Explore the gallery <span aria-hidden="true" className="ml-2">↗</span></Link>
-            <Link href="/about" className="btn-ghost">About the artist</Link>
-          </motion.div>
+          </h1>
+          <p className="mt-5 max-w-xl text-base leading-7 text-neutral-400 sm:text-lg">
+            Illustration, character art and visual experiments.
+          </p>
         </div>
-        <motion.div
-          initial={reduce ? false : { opacity: 0, scale: .96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: .12, duration: .8 }}
-          aria-hidden="true"
-          className="relative mx-auto aspect-[4/5] w-full max-w-[430px] overflow-hidden rounded-[2rem] border border-white/10 bg-[#111] p-5 shadow-[0_30px_100px_-45px_rgba(160,20,35,.5)]"
-        >
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_28%,rgba(145,24,36,.35),transparent_48%),linear-gradient(145deg,#1b1b1b,#090909_65%)]" />
-          <div className="absolute -right-12 top-10 h-64 w-64 rounded-full border border-red-900/50" />
-          <div className="absolute -right-2 top-20 h-48 w-48 rounded-full border border-red-800/40" />
-          <div className="absolute bottom-8 left-8 right-8 border-l-2 border-red-700 pl-5">
-            <p className="text-[10px] uppercase tracking-[.35em] text-neutral-500">Selected works</p>
-            <p className="mt-2 font-display text-3xl text-white sm:text-4xl">Art in focus<span className="text-red-600">.</span></p>
-            <p className="mt-2 text-sm text-neutral-500">Ideas, imagination, and craft.</p>
+        <Link href="/gallery" className="mb-1 inline-flex w-fit items-center gap-2 border-b border-red-700 pb-2 text-sm text-neutral-200 transition-colors hover:text-white">
+          View all work <span aria-hidden="true">↗</span>
+        </Link>
+      </section>
+
+      {featured ? (
+        <section className="mt-8">
+          <Link href="/gallery" className="group block">
+            <div data-artwork-protected className="relative aspect-[5/4] overflow-hidden bg-[#141414] sm:aspect-[16/8]">
+              <Image
+                src={featured.image_url}
+                alt={featured.title}
+                fill
+                priority
+                draggable={false}
+                sizes="(min-width: 1200px) 1152px, 100vw"
+                className="pointer-events-none object-cover transition-transform duration-500 group-hover:scale-[1.015]"
+              />
+            </div>
+            <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-base font-medium text-neutral-100">{featured.title}</h2>
+              <span className="text-xs uppercase tracking-[.14em] text-neutral-500">{categoryLabel(featured.category)}</span>
+            </div>
+          </Link>
+        </section>
+      ) : (
+        <section className="mt-8 border border-white/10 bg-[#111] px-6 py-12 sm:px-10">
+          <p className="max-w-lg text-neutral-300">New work will appear here as it is added to the gallery.</p>
+          <Link href="/gallery" className="mt-5 inline-block text-sm text-red-400 hover:text-red-300">Visit the gallery ↗</Link>
+        </section>
+      )}
+
+      {rest.length > 0 && (
+        <section className="mt-14">
+          <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-3">
+            <h2 className="text-xs font-medium uppercase tracking-[.2em] text-neutral-400">More work</h2>
+            <span className="text-xs text-neutral-600">{String(rest.length).padStart(2, '0')} pieces</span>
           </div>
-          <div className="absolute left-8 top-8 flex items-center gap-2 text-[10px] uppercase tracking-[.25em] text-neutral-500"><span className="h-1.5 w-1.5 rounded-full bg-red-600 shadow-[0_0_12px_#b91c1c]" /> Portfolio / 01</div>
-        </motion.div>
-      </div>
-    </section>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3">
+            {rest.slice(0, 3).map((artwork) => (
+              <Link key={artwork.id} href="/gallery" className="group block">
+                <div data-artwork-protected className="relative aspect-[4/5] overflow-hidden bg-[#141414]">
+                  <Image
+                    src={artwork.image_url}
+                    alt={artwork.title}
+                    fill
+                    draggable={false}
+                    sizes="(min-width: 640px) 33vw, 50vw"
+                    className="pointer-events-none object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </div>
+                <h3 className="mt-3 truncate text-sm font-medium text-neutral-200 group-hover:text-white">{artwork.title}</h3>
+                <p className="mt-1 text-[11px] uppercase tracking-[.13em] text-neutral-500">{categoryLabel(artwork.category)}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <p className="max-w-md text-sm leading-6 text-neutral-500">A closer look at the work, process and ideas behind each piece.</p>
+        <Link href="/about" className="w-fit text-sm text-neutral-200 transition-colors hover:text-red-400">About the artist ↗</Link>
+      </section>
+    </div>
   );
 }
