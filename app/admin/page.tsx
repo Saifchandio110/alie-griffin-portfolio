@@ -40,7 +40,7 @@ export default async function AdminPage() {
 
   const [settingsResult, artworksResult, aboutResult] = await Promise.all([
     supabase.from('portfolio_settings').select('portfolio_name').eq('id', 1).maybeSingle(),
-    supabase.from('artworks').select('*').order('created_at', { ascending: false }),
+    supabase.from('artworks').select('*').order('sort_order', { ascending: true }),
     supabase.from('about_content').select('tagline, intro, photo_url, socials').eq('id', 1).maybeSingle(),
   ]);
 
