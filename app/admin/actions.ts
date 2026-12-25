@@ -43,8 +43,8 @@ function validateFields(input: Fields): { ok: true; value: Fields } | { ok: fals
   const title = typeof input?.title === 'string' ? input.title.trim() : '';
   const description = typeof input?.description === 'string' ? input.description.trim() : '';
   const category = typeof input?.category === 'string' ? input.category : '';
-  if (title.length < 1 || title.length > TITLE_MAX) {
-    return { ok: false, error: `Enter a title between 1 and ${TITLE_MAX} characters.` };
+  if (title.length > TITLE_MAX) {
+    return { ok: false, error: `The title can be up to ${TITLE_MAX} characters.` };
   }
   if (description.length > DESCRIPTION_MAX) {
     return { ok: false, error: `The description can be up to ${DESCRIPTION_MAX} characters.` };
