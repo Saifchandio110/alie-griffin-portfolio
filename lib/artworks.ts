@@ -15,7 +15,7 @@ export const getPublishedArtworks = cache(async (): Promise<PublishedArtworksRes
       .from('artworks')
       .select('id, title, description, category, image_url, created_at')
       .eq('is_published', true)
-      .order('created_at', { ascending: false });
+      .order('sort_order', { ascending: true });
     if (error) return { status: 'error' };
     return { status: 'ok', artworks: (data ?? []) as PublicArtwork[] };
   } catch {
