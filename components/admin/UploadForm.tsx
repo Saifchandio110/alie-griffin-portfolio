@@ -7,10 +7,8 @@ import { uploadWithProgress } from '@/lib/uploadImage';
 import { createArtwork } from '@/app/admin/actions';
 import {
   CATEGORIES,
-  DESCRIPTION_MAX,
   IMAGE_EXTENSIONS,
   MAX_IMAGE_BYTES,
-  TITLE_MAX,
 } from '@/lib/artwork';
 import { cardCls, inputCls, labelCls, primaryBtn } from '@/components/admin/styles';
 import type { Notify } from '@/components/admin/types';
@@ -20,8 +18,6 @@ export default function UploadForm({ notify }: { notify: Notify }) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
   const [category, setCategory] = useState<string>(CATEGORIES[0].value);
   const [publish, setPublish] = useState(false);
   const [progress, setProgress] = useState<number | null>(null);
@@ -64,11 +60,6 @@ export default function UploadForm({ notify }: { notify: Notify }) {
       setFormError('Choose an image to upload.');
       return;
     }
-    if (title.trim().length === 0) {
-      setFormError('Add a title.');
-      return;
-    }
-
     setBusy(true);
     setProgress(0);
     const supabase = createSupabaseBrowserClient();
@@ -84,8 +75,8 @@ export default function UploadForm({ notify }: { notify: Notify }) {
       uploadedPath = path;
 
       const result = await createArtwork({
-        title,
-        description,
+        title: '',
+        description: '',
         category,
         image_path: path,
         is_published: publish,
@@ -95,8 +86,6 @@ export default function UploadForm({ notify }: { notify: Notify }) {
 
       notify('success', publish ? 'Artwork uploaded and published.' : 'Artwork uploaded as a draft.');
       setFile(null);
-      setTitle('');
-      setDescription('');
       setCategory(CATEGORIES[0].value);
       setPublish(false);
       if (fileInputRef.current) fileInputRef.current.value = '';
@@ -146,36 +135,6 @@ export default function UploadForm({ notify }: { notify: Notify }) {
               <img src={preview} alt="Preview of the selected artwork" className="mx-auto max-h-80 w-auto object-contain" />
             </div>
           )}
-        </div>
-
-        <div>
-          <label htmlFor="art-title" className={labelCls}>
-            Title
-          </label>
-          <input
-            id="art-title"
-            type="text"
-            maxLength={TITLE_MAX}
-            value={title}
-            disabled={busy}
-            onChange={(e) => setTitle(e.target.value)}
-            className={inputCls}
-          />
-        </div>
-
-        <div>
-          <label htmlFor="art-desc" className={labelCls}>
-            Description
-          </label>
-          <textarea
-            id="art-desc"
-            rows={4}
-            maxLength={DESCRIPTION_MAX}
-            value={description}
-            disabled={busy}
-            onChange={(e) => setDescription(e.target.value)}
-            className={inputCls}
-          />
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2">
