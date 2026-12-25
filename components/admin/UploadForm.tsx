@@ -7,6 +7,8 @@ import { uploadWithProgress } from '@/lib/uploadImage';
 import { createArtwork } from '@/app/admin/actions';
 import {
   CATEGORIES,
+  ARTWORK_CATEGORIES,
+  GRAPHIC_DESIGN_CATEGORIES,
   IMAGE_EXTENSIONS,
   MAX_IMAGE_BYTES,
 } from '@/lib/artwork';
@@ -149,11 +151,20 @@ export default function UploadForm({ notify }: { notify: Notify }) {
               onChange={(e) => setCategory(e.target.value)}
               className={inputCls}
             >
-              {CATEGORIES.map((c) => (
-                <option key={c.value} value={c.value} className="bg-midnight">
-                  {c.label}
-                </option>
-              ))}
+              <optgroup label="Artworks">
+                {ARTWORK_CATEGORIES.map((c) => (
+                  <option key={c.value} value={c.value} className="bg-midnight">
+                    {c.label}
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="Graphic Design">
+                {GRAPHIC_DESIGN_CATEGORIES.map((c) => (
+                  <option key={c.value} value={c.value} className="bg-midnight">
+                    {c.label}
+                  </option>
+                ))}
+              </optgroup>
             </select>
           </div>
           <label className="flex items-center gap-3 self-end rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-moon">
