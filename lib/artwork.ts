@@ -3,6 +3,7 @@ export const ARTWORK_CATEGORIES = [
   { value: 'character', label: 'Character Art' },
   { value: 'headshot', label: 'Headshot / Portrait' },
   { value: 'furry_art', label: 'Furry Art' },
+  { value: 'mature_themes', label: 'Mature Themes' },
   { value: 'concept_art', label: 'Concept Art' },
   { value: 'painting', label: 'Painting' },
   { value: 'digital_painting', label: 'Digital Painting' },
