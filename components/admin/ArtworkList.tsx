@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import { deleteArtwork, setArtworkPublished, updateArtwork } from '@/app/admin/actions';
 import {
   CATEGORIES,
+  ARTWORK_CATEGORIES,
+  GRAPHIC_DESIGN_CATEGORIES,
   DESCRIPTION_MAX,
   TITLE_MAX,
   categoryLabel,
@@ -96,11 +98,20 @@ function EditForm({
           onChange={(e) => setCategory(e.target.value)}
           className={inputCls}
         >
-          {CATEGORIES.map((c) => (
-            <option key={c.value} value={c.value} className="bg-midnight">
-              {c.label}
-            </option>
-          ))}
+          <optgroup label="Artworks">
+            {ARTWORK_CATEGORIES.map((c) => (
+              <option key={c.value} value={c.value} className="bg-midnight">
+                {c.label}
+              </option>
+            ))}
+          </optgroup>
+          <optgroup label="Graphic Design">
+            {GRAPHIC_DESIGN_CATEGORIES.map((c) => (
+              <option key={c.value} value={c.value} className="bg-midnight">
+                {c.label}
+              </option>
+            ))}
+          </optgroup>
         </select>
       </div>
       {error && (
