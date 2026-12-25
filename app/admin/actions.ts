@@ -127,6 +127,22 @@ export async function updateArtwork(id: string, input: Fields): Promise<ActionRe
   return { ok: true };
 }
 
+export async function moveArtwork(id: string, direction: 'up' | 'down'): Promise<ActionResult> {
+  if (typeof id !== 'string' || !UUID_RE.test(id)) return { ok: false, error: 'Invalid artwork.' };
+  if (direction !== 'up' && direction !== 'down') return { ok: false, error: 'Invalid direction.' };
+  const { supabase, error: authError } = await getAdminClient();
+  if (!supabase) return { ok: false, error: authError ?? 'Not allowed.' };
+
+  const { data, error } = await supabase.rpc('move_artwork', {
+    p_artwork_id: id,
+    p_direction: direction,
+  });
+  if (error) return { ok: false, error: 'Could not change artwork position. Try again.' };
+  if (data !== true) return { ok: false, error: 'This artwork is already at the end of the list.' };
+  refreshPublicSite();
+  return { ok: true };
+}
+
 export async function setArtworkPublished(id: string, published: boolean): Promise<ActionResult> {
   if (typeof id !== 'string' || !UUID_RE.test(id)) return { ok: false, error: 'Invalid artwork.' };
   const { supabase, error: authError } = await getAdminClient();
