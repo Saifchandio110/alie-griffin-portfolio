@@ -94,7 +94,7 @@ export default function Lightbox({
       ref={dialogRef}
       role="dialog"
       aria-modal="true"
-      aria-labelledby={titleId}
+      aria-label={art.title ? `Artwork viewer: ${art.title}` : `Artwork viewer, item ${index + 1} of ${count}`}
       tabIndex={-1}
       className="fixed inset-0 z-[100] bg-void/95 backdrop-blur-md outline-none"
     >
@@ -138,7 +138,7 @@ export default function Lightbox({
               <div data-artwork-protected className="relative h-full w-full">
                 <Image
                   src={art.image_url}
-                  alt={art.title}
+                  alt={art.title || 'Artwork'}
                   fill
                   draggable={false}
                   sizes="(min-width: 1024px) 70vw, 100vw"
@@ -175,9 +175,11 @@ export default function Lightbox({
           <p className="text-sm font-semibold text-lavender">
             {index + 1} of {count}
           </p>
-          <h2 id={titleId} className="mt-2 font-display text-3xl font-semibold text-blush sm:text-4xl">
-            {art.title}
-          </h2>
+          {art.title && (
+            <h2 id={titleId} className="mt-2 font-display text-3xl font-semibold text-blush sm:text-4xl">
+              {art.title}
+            </h2>
+          )}
           <p className="mt-2 text-sm text-lavender">
             {categoryLabel(art.category)}
           </p>

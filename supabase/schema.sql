@@ -64,6 +64,13 @@ create table if not exists public.artworks (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+-- Titles are optional for new uploads; preserve all existing title values.
+alter table public.artworks alter column title set default '';
+alter table public.artworks drop constraint if exists artworks_title_check;
+alter table public.artworks add constraint artworks_title_check
+  check (char_length(btrim(title)) <= 120);
+
 create index if not exists artworks_published_created_idx
   on public.artworks (is_published, created_at desc);
 

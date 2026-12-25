@@ -185,7 +185,7 @@ export default function ArtworkList({ artworks, notify }: { artworks: Artwork[];
               <button
                 type="button"
                 onClick={() => setPreviewing(art)}
-                aria-label={`Preview ${art.title}`}
+                aria-label={art.title ? `Preview ${art.title}` : "Preview artwork"}
                 className="h-40 w-full shrink-0 overflow-hidden rounded-xl bg-black/40 sm:h-28 sm:w-28"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -193,7 +193,7 @@ export default function ArtworkList({ artworks, notify }: { artworks: Artwork[];
               </button>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="truncate text-lg font-bold text-moon">{art.title}</h3>
+                  {art.title && <h3 className="truncate text-lg font-bold text-moon">{art.title}</h3>}
                   <span
                     className={`rounded-full px-3 py-0.5 text-xs font-bold ${
                       art.is_published
@@ -238,11 +238,11 @@ export default function ArtworkList({ artworks, notify }: { artworks: Artwork[];
       )}
 
       {previewing && (
-        <Modal title={previewing.title} onClose={() => setPreviewing(null)} wide>
+        <Modal title={previewing.title || "Artwork preview"} onClose={() => setPreviewing(null)} wide>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={previewing.image_url}
-            alt={previewing.title}
+            alt={previewing.title || "Artwork"}
             className="mx-auto max-h-[60dvh] w-auto max-w-full rounded-2xl object-contain"
           />
           <p className="mt-4 text-sm text-lavender">
@@ -264,7 +264,7 @@ export default function ArtworkList({ artworks, notify }: { artworks: Artwork[];
       {deleting && (
         <Modal title="Delete this artwork?" onClose={() => setDeleting(null)}>
           <p className="text-moon">
-            “{deleting.title}” and its image will be removed permanently. This cannot be undone.
+            “{deleting.title || "Untitled artwork"}” and its image will be removed permanently. This cannot be undone.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <button

@@ -29,14 +29,14 @@ export default function ArtworkCard({ artwork, index, onOpen }: { artwork: Publi
     <motion.li initial={reduce ? false : { opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '0px 0px -8% 0px' }} transition={{ duration: .45, delay: (index % 3) * .05 }}>
       <button ref={ref} type="button" onClick={onOpen} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave}
-        aria-label={`View ${artwork.title} full screen`} className="block w-full text-left">
+        aria-label={artwork.title ? `View ${artwork.title} full screen` : 'View artwork full screen'} className="block w-full text-left">
         <span data-artwork-protected className="tilt-card relative block aspect-[4/5] overflow-hidden rounded-xl border border-white/10 bg-[#151515]">
           <Image src={artwork.image_url} alt="" fill draggable={false} sizes="(min-width: 768px) 360px, 50vw" className="pointer-events-none object-cover" />
           <span className="tilt-glare pointer-events-none absolute inset-0" aria-hidden="true" />
           <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/35 to-transparent" />
         </span>
         <span className="mt-3 block px-1">
-          <span className="block truncate font-display text-lg font-semibold text-neutral-100">{artwork.title}</span>
+          {artwork.title && <span className="block truncate font-display text-lg font-semibold text-neutral-100">{artwork.title}</span>}
           <span className="mt-1 block text-xs uppercase tracking-[.14em] text-neutral-500">{categoryLabel(artwork.category)}</span>
         </span>
       </button>
