@@ -1,74 +1,83 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { CATEGORIES, type PublicArtwork } from '@/lib/artwork';
+import type { PublicArtwork } from '@/lib/artwork';
 import ArtworkCard from '@/components/gallery/ArtworkCard';
 import Lightbox from '@/components/gallery/Lightbox';
 
+type GallerySection = 'artworks' | 'graphic-design';
+
 export default function GalleryClient({ artworks }: { artworks: PublicArtwork[] }) {
   const reduce = useReducedMotion();
-  const [category, setCategory] = useState<string>('all');
+  const [section, setSection] = useState<GallerySection>('artworks');
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  const chips = useMemo(
-    () =>
-      CATEGORIES.map((c) => ({
-        value: c.value as string,
-        label: c.label as string,
-        count: artworks.filter((a) => a.category === c.value).length,
-      })).filter((c) => c.count > 0),
-    [artworks],
-  );
+  const artworkItems = artworks.filter((art) => art.category !== 'graphic_design');
+  const graphicDesignItems = artworks.filter((art) => art.category === 'graphic_design');
+  const visible = section === 'artworks' ? artworkItems : graphicDesignItems;
 
-  const visible = useMemo(
-    () => (category === 'all' ? artworks : artworks.filter((a) => a.category === category)),
-    [artworks, category],
-  );
-
-  function chooseCategory(value: string) {
-    setCategory(value);
+  function chooseSection(next: GallerySection) {
+    setSection(next);
     setOpenIndex(null);
   }
 
   return (
     <div>
-      {chips.length > 1 && (
-        <div role="group" aria-label="Filter by category" className="mb-8 flex flex-wrap gap-2">
-          {[{ value: 'all', label: 'All', count: artworks.length }, ...chips].map((c) => {
-            const active = category === c.value;
-            return (
-              <button
-                key={c.value}
-                type="button"
-                aria-pressed={active}
-                onClick={() => chooseCategory(c.value)}
-                className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
-                  active
-                    ? 'border-transparent bg-gradient-to-r from-bubblegum to-orchid text-moon shadow-glow'
-                    : 'border-white/20 text-lavender hover:border-blush hover:text-moon'
-                }`}
-              >
-                {c.label} <span className="opacity-70">{c.count}</span>
-              </button>
-            );
-          })}
-        </div>
-      )}
+      <div role="tablist" aria-label="Portfolio sections" className="mb-9 flex flex-wrap gap-3 border-b border-white/10">
+        {([
+          { value: 'artworks', label: 'Artworks', count: artworkItems.length },
+          { value: 'graphic-design', label: 'Graphic Design', count: graphicDesignItems.length },
+        ] as const).map((item) => {
+          const active = section === item.value;
+          return (
+            <button
+              key={item.value}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => chooseSection(item.value)}
+              className={`relative -mb-px border-b-2 px-1 pb-4 text-sm font-semibold transition sm:text-base ${
+                active
+                  ? 'border-red-500 text-white'
+                  : 'border-transparent text-white/50 hover:text-white/80'
+              }`}
+            >
+              {item.label}
+              <span className="ml-2 text-xs text-white/40">{item.count}</span>
+            </button>
+          );
+        })}
+      </div>
 
       <AnimatePresence mode="wait" initial={false}>
-        <motion.ul
-          key={category}
-          initial={reduce ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={reduce ? { opacity: 1 } : { opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          className="grid grid-cols-2 gap-x-3 gap-y-7 md:grid-cols-3 md:gap-x-5 md:gap-y-9"
+        <motion.div
+          key={section}
+          role="tabpanel"
+          initial={reduce ? false : { opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduce ? { opacity: 1 } : { opacity: 0, y: -4 }}
+          transition={{ duration: 0.18 }}
         >
-          {visible.map((art, i) => (
-            <ArtworkCard key={art.id} artwork={art} index={i} onOpen={() => setOpenIndex(i)} />
-          ))}
-        </motion.ul>
+          {visible.length > 0 ? (
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-7 md:grid-cols-3 md:gap-x-5 md:gap-y-9">
+              {visible.map((art, i) => (
+                <ArtworkCard key={art.id} artwork={art} index={i} onOpen={() => setOpenIndex(i)} />
+              ))}
+            </ul>
+          ) : (
+            <div className="rounded-2xl border border-dashed border-white/15 px-6 py-16 text-center">
+              <p className="font-display text-2xl text-white">
+                {section === 'artworks' ? 'No artworks yet.' : 'No graphic design projects yet.'}
+              </p>
+              <p className="mt-2 text-sm text-white/50">
+                {section === 'artworks'
+                  ? 'Published artwork will appear here.'
+                  : 'Published graphic design projects will appear here.'}
+              </p>
+            </div>
+          )}
+        </motion.div>
       </AnimatePresence>
 
       {openIndex !== null && visible[openIndex] && (
