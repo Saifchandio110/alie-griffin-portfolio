@@ -57,7 +57,7 @@ create table if not exists public.artworks (
   title text not null check (char_length(btrim(title)) between 1 and 120),
   description text not null default '' check (char_length(description) <= 2000),
   category text not null default 'illustration'
-    check (category in ('illustration', 'painting', 'character', 'sketch', 'other')),
+    check (category in ('illustration', 'painting', 'character', 'sketch', 'other', 'graphic_design', 'headshot', 'furry_art', 'concept_art', 'digital_painting', 'vector_art', 'pixel_art', 'fan_art', 'environment_art', 'comic_art', 'typography_art', 'gd_logo', 'gd_poster', 'gd_banner', 'gd_brand_identity', 'gd_social_media', 'gd_packaging', 'gd_business_card', 'gd_brochure_flyer', 'gd_ui', 'gd_thumbnail', 'gd_advertisement', 'gd_typography', 'gd_editorial')),
   image_path text not null,
   image_url text not null,
   is_published boolean not null default false,
