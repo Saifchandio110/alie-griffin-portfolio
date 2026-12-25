@@ -1,11 +1,39 @@
-export const CATEGORIES = [
+export const ARTWORK_CATEGORIES = [
   { value: 'illustration', label: 'Illustration' },
+  { value: 'character', label: 'Character Art' },
+  { value: 'headshot', label: 'Headshot / Portrait' },
+  { value: 'furry_art', label: 'Furry Art' },
+  { value: 'concept_art', label: 'Concept Art' },
   { value: 'painting', label: 'Painting' },
-  { value: 'character', label: 'Character art' },
+  { value: 'digital_painting', label: 'Digital Painting' },
+  { value: 'vector_art', label: 'Vector Art' },
+  { value: 'pixel_art', label: 'Pixel Art' },
   { value: 'sketch', label: 'Sketch' },
+  { value: 'fan_art', label: 'Fan Art' },
+  { value: 'environment_art', label: 'Environment Art' },
+  { value: 'comic_art', label: 'Comic Art' },
+  { value: 'typography_art', label: 'Typography Art' },
   { value: 'other', label: 'Other' },
-  { value: 'graphic_design', label: 'Graphic Design' },
 ] as const;
+
+export const GRAPHIC_DESIGN_CATEGORIES = [
+  { value: 'graphic_design', label: 'Graphic Design (General)' },
+  { value: 'gd_logo', label: 'Logo Design' },
+  { value: 'gd_poster', label: 'Poster Design' },
+  { value: 'gd_banner', label: 'Banner Design' },
+  { value: 'gd_brand_identity', label: 'Brand Identity' },
+  { value: 'gd_social_media', label: 'Social Media Design' },
+  { value: 'gd_packaging', label: 'Packaging Design' },
+  { value: 'gd_business_card', label: 'Business Cards' },
+  { value: 'gd_brochure_flyer', label: 'Brochure / Flyer' },
+  { value: 'gd_ui', label: 'UI Design' },
+  { value: 'gd_thumbnail', label: 'Thumbnail Design' },
+  { value: 'gd_advertisement', label: 'Advertisement Design' },
+  { value: 'gd_typography', label: 'Typography' },
+  { value: 'gd_editorial', label: 'Editorial Design' },
+] as const;
+
+export const CATEGORIES = [...ARTWORK_CATEGORIES, ...GRAPHIC_DESIGN_CATEGORIES] as const;
 
 export type CategoryValue = (typeof CATEGORIES)[number]['value'];
 
