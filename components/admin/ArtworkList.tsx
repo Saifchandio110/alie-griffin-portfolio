@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
-import { deleteArtwork, setArtworkPublished, updateArtwork } from '@/app/admin/actions';
+import { deleteArtwork, moveArtwork, setArtworkPublished, updateArtwork } from '@/app/admin/actions';
 import {
   ARTWORK_CATEGORIES,
   GRAPHIC_DESIGN_CATEGORIES,
@@ -137,6 +137,23 @@ export default function ArtworkList({ artworks, notify }: { artworks: Artwork[];
   const [editing, setEditing] = useState<Artwork | null>(null);
   const [deleting, setDeleting] = useState<Artwork | null>(null);
 
+  async function changePosition(art: Artwork, direction: 'up' | 'down') {
+    setBusyId(art.id);
+    try {
+      const result = await moveArtwork(art.id, direction);
+      if (result.ok) {
+        notify('success', 'Artwork position updated.');
+        router.refresh();
+      } else {
+        notify('error', result.error);
+      }
+    } catch {
+      notify('error', 'Could not change artwork position. Try again.');
+    } finally {
+      setBusyId(null);
+    }
+  }
+
   async function togglePublished(art: Artwork) {
     setBusyId(art.id);
     try {
@@ -187,7 +204,7 @@ export default function ArtworkList({ artworks, notify }: { artworks: Artwork[];
         </div>
       ) : (
         <ul className="mt-5 space-y-4">
-          {artworks.map((art) => (
+          {artworks.map((art, index) => (
             <li
               key={art.id}
               className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-black/20 p-4 sm:flex-row"
@@ -218,6 +235,26 @@ export default function ArtworkList({ artworks, notify }: { artworks: Artwork[];
                   {categoryLabel(art.category)} · Uploaded {formatDate(art.created_at)}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => changePosition(art, 'up')}
+                    disabled={busyId === art.id || index === 0}
+                    className={smallBtn}
+                    aria-label="Move artwork up"
+                    title="Move up"
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => changePosition(art, 'down')}
+                    disabled={busyId === art.id || index === artworks.length - 1}
+                    className={smallBtn}
+                    aria-label="Move artwork down"
+                    title="Move down"
+                  >
+                    ↓
+                  </button>
                   <button type="button" onClick={() => setPreviewing(art)} className={smallBtn}>
                     Preview
                   </button>
