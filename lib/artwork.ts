@@ -1,6 +1,7 @@
 export const ARTWORK_CATEGORIES = [
   { value: 'illustration', label: 'Illustration' },
   { value: 'character', label: 'Character Art' },
+  { value: 'chibi', label: 'Chibi Art' },
   { value: 'headshot', label: 'Headshot / Portrait' },
   { value: 'furry_art', label: 'Furry Art' },
   { value: 'mature_themes', label: 'Mature Themes' },
