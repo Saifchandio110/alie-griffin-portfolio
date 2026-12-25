@@ -2,7 +2,11 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import type { PublicArtwork } from '@/lib/artwork';
+import {
+  ARTWORK_CATEGORIES,
+  GRAPHIC_DESIGN_CATEGORIES,
+  type PublicArtwork,
+} from '@/lib/artwork';
 import ArtworkCard from '@/components/gallery/ArtworkCard';
 import Lightbox from '@/components/gallery/Lightbox';
 
@@ -11,20 +15,31 @@ type GallerySection = 'artworks' | 'graphic-design';
 export default function GalleryClient({ artworks }: { artworks: PublicArtwork[] }) {
   const reduce = useReducedMotion();
   const [section, setSection] = useState<GallerySection>('artworks');
+  const [category, setCategory] = useState('all');
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  const artworkItems = artworks.filter((art) => art.category !== 'graphic_design');
-  const graphicDesignItems = artworks.filter((art) => art.category === 'graphic_design');
-  const visible = section === 'artworks' ? artworkItems : graphicDesignItems;
+  const artworkItems = artworks.filter((art) => art.category !== 'graphic_design' && !art.category.startsWith('gd_'));
+  const graphicDesignItems = artworks.filter((art) => art.category === 'graphic_design' || art.category.startsWith('gd_'));
+  const sectionItems = section === 'artworks' ? artworkItems : graphicDesignItems;
+  const categories = section === 'artworks' ? ARTWORK_CATEGORIES : GRAPHIC_DESIGN_CATEGORIES;
+  const visible = category === 'all'
+    ? sectionItems
+    : sectionItems.filter((art) => art.category === category);
 
   function chooseSection(next: GallerySection) {
     setSection(next);
+    setCategory('all');
+    setOpenIndex(null);
+  }
+
+  function chooseCategory(next: string) {
+    setCategory(next);
     setOpenIndex(null);
   }
 
   return (
     <div>
-      <div role="tablist" aria-label="Portfolio sections" className="mb-9 flex flex-wrap gap-3 border-b border-white/10">
+      <div role="tablist" aria-label="Portfolio sections" className="mb-7 flex flex-wrap gap-3 border-b border-white/10">
         {([
           { value: 'artworks', label: 'Artworks', count: artworkItems.length },
           { value: 'graphic-design', label: 'Graphic Design', count: graphicDesignItems.length },
@@ -50,9 +65,39 @@ export default function GalleryClient({ artworks }: { artworks: PublicArtwork[] 
         })}
       </div>
 
+      <div className="mb-8 flex gap-2 overflow-x-auto pb-2" aria-label="Filter by category">
+        <button
+          type="button"
+          aria-pressed={category === 'all'}
+          onClick={() => chooseCategory('all')}
+          className={`shrink-0 rounded-full border px-4 py-2 text-sm transition ${
+            category === 'all'
+              ? 'border-red-500 bg-red-500/15 text-white'
+              : 'border-white/15 text-white/55 hover:border-white/30 hover:text-white'
+          }`}
+        >
+          All
+        </button>
+        {categories.map((item) => (
+          <button
+            key={item.value}
+            type="button"
+            aria-pressed={category === item.value}
+            onClick={() => chooseCategory(item.value)}
+            className={`shrink-0 rounded-full border px-4 py-2 text-sm transition ${
+              category === item.value
+                ? 'border-red-500 bg-red-500/15 text-white'
+                : 'border-white/15 text-white/55 hover:border-white/30 hover:text-white'
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
-          key={section}
+          key={section + ':' + category}
           role="tabpanel"
           initial={reduce ? false : { opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
@@ -68,12 +113,14 @@ export default function GalleryClient({ artworks }: { artworks: PublicArtwork[] 
           ) : (
             <div className="rounded-2xl border border-dashed border-white/15 px-6 py-16 text-center">
               <p className="font-display text-2xl text-white">
-                {section === 'artworks' ? 'No artworks yet.' : 'No graphic design projects yet.'}
+                {category !== 'all'
+                  ? 'No projects in this category yet.'
+                  : section === 'artworks' ? 'No artworks yet.' : 'No graphic design projects yet.'}
               </p>
               <p className="mt-2 text-sm text-white/50">
-                {section === 'artworks'
-                  ? 'Published artwork will appear here.'
-                  : 'Published graphic design projects will appear here.'}
+                {category !== 'all'
+                  ? 'Choose another category to explore more work.'
+                  : 'Published projects will appear here.'}
               </p>
             </div>
           )}
