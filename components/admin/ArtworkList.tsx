@@ -4,7 +4,6 @@ import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { deleteArtwork, setArtworkPublished, updateArtwork } from '@/app/admin/actions';
 import {
-  CATEGORIES,
   ARTWORK_CATEGORIES,
   GRAPHIC_DESIGN_CATEGORIES,
   DESCRIPTION_MAX,
