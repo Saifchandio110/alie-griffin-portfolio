@@ -18,7 +18,6 @@ export const ARTWORK_CATEGORIES = [
 ] as const;
 
 export const GRAPHIC_DESIGN_CATEGORIES = [
-  { value: 'graphic_design', label: 'Graphic Design (General)' },
   { value: 'gd_logo', label: 'Logo Design' },
   { value: 'gd_poster', label: 'Poster Design' },
   { value: 'gd_banner', label: 'Banner Design' },
